@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Download,
@@ -28,6 +29,7 @@ import ContactForm from "@/components/ContactForm";
 import Saturn3D from "@/components/Saturn3D";
 import GlobalBackground3D from "@/components/GlobalBackground3D";
 import AcademicTimeline from "@/components/AcademicTimeline";
+import HeroRoleBadge from "@/components/HeroRoleBadge";
 
 // SKILLS DATA
 const SKILLS_CATEGORIES = [
@@ -111,6 +113,13 @@ const PROJECTS = [
 
 // CERTIFICATIONS
 const CERTIFICATIONS = [
+  {
+    name: "Deep Dive into Java",
+    issuer: "Oracle Academy",
+    date: "2025",
+    id: "ORACLE-JAVA-2025",
+    image: "/certificates/oracle-java.jpg",
+  },
   {
     name: "AI & Machine Learning",
     issuer: "Central Tool Room & Training Centre (CTTC)",
@@ -387,6 +396,40 @@ export default function Home() {
               </a>
             </motion.div>
           </div>
+
+          {/* Hero Image column */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{
+              type: "spring",
+              stiffness: 70,
+              damping: 15,
+              delay: 0.1
+            }}
+            className="lg:col-span-4 flex flex-col justify-center items-center lg:items-end"
+          >
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-full lg:max-w-[340px] aspect-square rounded-full p-[3px] bg-gradient-to-tr from-cyber-purple via-cyber-blue to-cyber-pink shadow-[0_0_40px_rgba(124,58,237,0.3)] hover:shadow-[0_0_50px_rgba(6,182,212,0.5)] transition-all duration-500 group">
+              {/* Outer rotating/glowing background effect */}
+              <div className="absolute inset-[-4px] rounded-full bg-gradient-to-tr from-cyber-purple via-cyber-blue to-cyber-pink opacity-50 blur-md group-hover:opacity-75 transition-opacity duration-500 animate-pulse-slow -z-10" />
+              
+              {/* Image Container with overflow hidden */}
+              <div className="w-full h-full rounded-full overflow-hidden bg-slate-950 border border-slate-900">
+                <Image
+                  src="/profile.png"
+                  alt="Abhijit Patra"
+                  width={340}
+                  height={340}
+                  className="w-full h-full object-cover object-[center_35%] scale-110 group-hover:scale-115 transition-transform duration-500"
+                  priority
+                />
+              </div>
+            </div>
+
+            {/* Dynamic Typewriter Role Badge under Photo */}
+            <HeroRoleBadge />
+          </motion.div>
         </div>
 
         {/* Scroll helper */}
